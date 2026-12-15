@@ -62,7 +62,7 @@ schedule:
 #     只要 api_url 不是你自己部署的实例，都推荐配置 expected_domain
 # ===============================================================
 platforms:
-  enabled: true                         # 是否启用热榜平台抓取（true=启用, false=关闭）
+  enabled: false                        # 是否启用热榜平台抓取（true=启用, false=关闭）
   api_url: ""                            # 热榜数据 API 地址（留空使用默认地址）
                                         # 如果你自行部署了 newsnow，填入你的地址，如: https://your-domain.com/api/s
   sources:
@@ -111,7 +111,7 @@ platforms:
 # max_age_days: 可选，覆盖全局 freshness_filter.max_age_days
 # ===============================================================
 rss:
-  enabled: false                       # 是否启用 RSS 抓取（true=启用, false=关闭）
+  enabled: false                      # 是否启用 RSS 抓取（true=启用, false=关闭）
 
   # 文章新鲜度过滤（过滤超龄旧文章，避免重复推送）
   # 仅在推送阶段过滤，所有文章仍会存入数据库
@@ -159,7 +159,7 @@ rss:
 #   - 默认内置 DeepSeek 搜索引擎，后续也可接入其他搜索服务
 # ===============================================================
 web_search:
-  enabled: false                      # 是否开启联网搜索（true=开启, false=关闭，默认关闭）
+  enabled: true                       # 是否开启联网搜索（true=开启, false=关闭，默认关闭）
   provider: "deepseek"                # 搜索引擎（默认 deepseek，后续可扩展其他引擎）
   queries_file: ""                    # 搜索任务文件（留空默认用 config/search_queries.txt）
                                       # 自定义文件可放到 config/custom/search/ 目录，直接填文件名即可
@@ -174,7 +174,7 @@ web_search:
   freshness_days: 7                   # 只看最近几天发布的内容（如 7=最近 7 天，0=不限制时间）
   dedup_days: 7                       # 几天内搜过的内容不再重复标为"新增"（避免前几天的旧消息反复推送，0=只看当天）
 
-  min_score: 0.5                      # 最低质量分（0.0~1.0，越高越严格，0=不过滤）
+  min_score: 0.35                     # 最低质量分（0.0~1.0，越高越严格，0=不过滤）
                                       # 0.5 刚好对应 DeepSeek 官方推荐的优质线（原始分 1.5/3.0）
                                       # 冷门话题搜不出结果时可调低到 0.35，想更严格可调到 0.6
 
@@ -183,7 +183,7 @@ web_search:
   allow_unknown_authority: true       # 遇到没有权威度评分的网站时是否保留（true=保留，避免误杀刚发布的新闻页）
 
   need_content: false                 # 是否顺带抓取整篇网页正文（默认 false；普通展示和 AI 分析用自带摘要就够了）
-  notification_show_snippet: false    # 发到飞书/钉钉/微信等消息里时，是否附带一小段摘要（网页版报告始终显示摘要）
+  notification_show_snippet: true     # 发到飞书/钉钉/微信等消息里时，是否附带一小段摘要（网页版报告始终显示摘要）
 
   # 搜索引擎账号设置（敏感密钥建议放到 .env 或 GitHub Secrets 的 WEB_SEARCH_API_KEY 里）
   providers:
@@ -287,7 +287,7 @@ display:
     rss: true                         # RSS 订阅区域（true=显示并分析, false=隐藏并跳过分析）
     web_search: true                  # 联网搜索区域（true=显示, false=隐藏）
     standalone: false                 # 独立展示区：完整热榜/RSS，不受关键词过滤（true=显示, false=隐藏）
-    ai_analysis: false                 # AI 分析区域（true=显示, false=隐藏）
+    ai_analysis: true                 # AI 分析区域（true=显示, false=隐藏）
 
   # 独立展示区：将指定平台/RSS 完整展示，不受关键词过滤
   # 推送展示由 regions.standalone 控制，AI 分析由 ai_analysis.include_standalone 控制
@@ -459,7 +459,7 @@ ai:
 # 9. AI 分析功能（模型配置见上方 ai 段）
 # ===============================================================
 ai_analysis:
-  enabled: false                     # 是否启用 AI 分析（true=启用, false=关闭）—— 总开关
+  enabled: false                    # 是否启用 AI 分析（true=启用, false=关闭）—— 总开关
                                     # 开启 schedule 后此项仍为总开关：false=永远不分析，true=由调度控制
 
   language: "Chinese"               # 分析报告语言（如 "English", "Korean", "法语"）
@@ -490,7 +490,7 @@ ai_analysis:
 # 对推送标题进行翻译，不包含 AI 分析的内容
 # ===============================================================
 ai_translation:
-  enabled: false                     # 是否启用翻译功能（true=启用, false=关闭）
+  enabled: false                    # 是否启用翻译功能（true=启用, false=关闭）
   language: "中文"                   # 翻译目标语言（如 "English", "Korean", "法语"）
   prompt_file: "ai_translation_prompt.txt"   # 提示词文件（相对于 config 目录）
 
